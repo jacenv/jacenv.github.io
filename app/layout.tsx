@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, DM_Mono, Instrument_Serif } from "next/font/google";
+import { siteUrl } from "@/lib/data";
 import "./globals.css";
 
 const sans = DM_Sans({
@@ -24,6 +25,7 @@ const serif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Jacen Salvador — Software Engineer",
   description:
     "I’m Jacen, a software engineer in San Diego. I made an app for texting the ex who’s never going to text back, and I’m looking for my next team.",

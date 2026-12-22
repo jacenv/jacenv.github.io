@@ -1,3 +1,5 @@
+export const siteUrl = "https://jacens.dev";
+
 export const contact = {
   email: "jacenvsalvador@gmail.com",
   github: "https://github.com/jacenv",

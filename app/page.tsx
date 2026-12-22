@@ -1,20 +1,16 @@
 import { contact, lastUpdated, projects, schoolProjects } from "@/lib/data";
 import type { Project } from "@/lib/data";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { LoopVideo } from "@/components/loop-video";
 import { Arrow, Contact, Phone, SiteHeader, StatusPill } from "@/components/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 function Thumb({ id }: { id: Project["id"] }) {
   return (
     <div className={`thumb thumb-${id}`} aria-hidden="true">
-      <video
-        src={`/media/${id}-teaser.mp4`}
-        poster={`/media/${id}-teaser.jpg`}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      />
+      <LoopVideo src={`/media/${id}-teaser.mp4`} poster={`/media/${id}-teaser.jpg`} />
     </div>
   );
 }

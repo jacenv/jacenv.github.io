@@ -9,6 +9,7 @@ const repo = project.external.url;
 export const metadata: Metadata = {
   title: "Rift Recap — Jacen Salvador",
   description: project.summary,
+  alternates: { canonical: "/riftrecap/" },
   openGraph: {
     title: "Rift Recap — Jacen Salvador",
     description: project.summary,

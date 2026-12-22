@@ -7,6 +7,7 @@ const description = getProject("studio-avenue").summary;
 export const metadata: Metadata = {
   title: "Studio Avenue — Jacen Salvador",
   description,
+  alternates: { canonical: "/studio-avenue/" },
   openGraph: { title: "Studio Avenue — Jacen Salvador", description, type: "article" },
 };
 

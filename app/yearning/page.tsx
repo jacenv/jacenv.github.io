@@ -7,6 +7,7 @@ const description = getProject("yearning").summary;
 export const metadata: Metadata = {
   title: "Yearning — Jacen Salvador",
   description,
+  alternates: { canonical: "/yearning/" },
   openGraph: { title: "Yearning — Jacen Salvador", description, type: "article" },
 };
 

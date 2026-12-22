@@ -519,7 +519,7 @@ a:focus-visible {
 .lab-terminal .dots { display: flex; gap: 4px; margin-bottom: 5px; }
 .lab-terminal .dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
 .lab-terminal span { color: #7fd09a; margin-right: 5px; }
-.lab-terminal .dim { color: rgba(214, 219, 227, 0.42); }
+.lab-terminal .dim { color: rgba(214, 219, 227, 0.62); }
 
 .lab-wave {
   background: linear-gradient(160deg, #f4f2ec, #e8e5dc);
@@ -660,6 +660,12 @@ a:focus-visible {
   .next-project { margin-bottom: 52px; padding: 22px 20px 24px; }
 
   .contact { flex-direction: column; align-items: flex-start; }
+}
+
+/* the smallest phones: keep all four links on screen */
+@media (max-width: 359px) {
+  .site-header nav { margin-right: -6px; }
+  .site-header nav a { padding: 0 6px; font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

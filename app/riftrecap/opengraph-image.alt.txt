@@ -1,0 +1,1 @@
+Rift Recap, a Discord bot that calls your friends’ League games
