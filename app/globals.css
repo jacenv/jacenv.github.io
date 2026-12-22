@@ -342,29 +342,7 @@ a:focus-visible {
 .thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .thumb-yearning { background: #ec5f4f; }
 .thumb-rift-recap { background: #0d1117; }
-
-.thumb-studio {
-  background:
-    radial-gradient(90% 120% at 80% 0%, #2b3c62 0%, transparent 60%),
-    linear-gradient(160deg, #141c2e 0%, #0d1220 100%);
-  padding: 8% 7%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-}
-.thumb-studio .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-.thumb-studio .frames span {
-  aspect-ratio: 16 / 10;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-.thumb-studio .frames span:nth-child(1) { background: linear-gradient(135deg, #4a6ea8, #22304d); }
-.thumb-studio .frames span:nth-child(4) { background: linear-gradient(135deg, #a8744a, #3a2a20); }
-.thumb-studio .frames span:nth-child(5) { background: linear-gradient(135deg, #51806c, #1f3028); }
-.thumb-studio .scrub { height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); position: relative; }
-.thumb-studio .scrub b { position: absolute; inset: 0 62% 0 0; border-radius: 2px; background: #cfd8e8; }
+.thumb-studio-avenue { background: #0d1220; }
 
 
 /* the third card spans the grid: video beside the body */
@@ -421,6 +399,7 @@ a:focus-visible {
 }
 /* a background, not a poster, because phones get a different cut of the video */
 .cs-video-yearning video { border: 0; background: #fcdcc8 url("/media/yearning-demo.jpg") center / cover no-repeat; }
+.cs-video-studio video { border: 0; background: #0d1220 url("/media/studio-avenue-demo.jpg") center / cover no-repeat; }
 .cs-video figcaption {
   margin-top: 12px;
   font-size: 14px;
@@ -674,6 +653,7 @@ a:focus-visible {
   .card-body { padding: 20px 20px 22px; }
 
   .cs-video-yearning video { aspect-ratio: 9 / 16; background-image: url("/media/yearning-demo-tall.jpg"); }
+  .cs-video-studio video { aspect-ratio: 2 / 3; background-image: url("/media/studio-avenue-demo-tall.jpg"); }
   .cs-facts { gap: 10px; margin-bottom: 52px; }
   .cs-facts dt { font-size: 36px; }
   .cs-story p, .about-copy p { font-size: 17px; }

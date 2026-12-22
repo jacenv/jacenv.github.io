@@ -1,0 +1,12 @@
+{
+  "name": "studio-avenue-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "film": "node film.mjs",
+    "compose": "node compose.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

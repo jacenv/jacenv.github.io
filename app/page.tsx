@@ -4,16 +4,6 @@ import Link from "next/link";
 import { Arrow, Contact, Phone, SiteHeader, StatusPill } from "@/components/site";
 
 function Thumb({ id }: { id: Project["id"] }) {
-  if (id === "studio-avenue") {
-    return (
-      <div className="thumb thumb-studio" aria-hidden="true">
-        <div className="frames">
-          <span /><span /><span /><span /><span /><span />
-        </div>
-        <div className="scrub"><b /></div>
-      </div>
-    );
-  }
   return (
     <div className={`thumb thumb-${id}`} aria-hidden="true">
       <video
