@@ -165,25 +165,26 @@ a:focus-visible {
   clip-path: inset(0 -100vmax);
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  min-height: 48px;
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+.wordmark { display: inline-flex; align-items: center; min-height: 48px; }
+.initials {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 2px 3px 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--canvas);
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 27px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  transition: background 0.2s var(--ease);
 }
-.wordmark .mark {
-  width: 28px; height: 28px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1;
-  transition: transform 0.6s var(--ease);
-}
-.wordmark:hover .mark { transform: rotate(90deg); }
+.wordmark:hover .initials { background: var(--accent); }
 
-.site-header nav { display: flex; gap: 4px; margin-right: -14px; }
+.site-header nav { display: flex; align-items: center; gap: 4px; }
 .site-header nav a {
   display: inline-flex;
   align-items: center;
@@ -193,6 +194,16 @@ a:focus-visible {
   transition: color 0.2s var(--ease);
 }
 .site-header nav a:hover { color: var(--accent); }
+.site-header nav .nav-resume {
+  min-height: 40px;
+  margin-left: 10px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--canvas);
+  transition: background 0.2s var(--ease);
+}
+.site-header nav .nav-resume:hover { background: var(--accent); color: var(--canvas); }
 
 /* ---------- hero ---------- */
 .hero {
@@ -762,9 +773,12 @@ a:focus-visible {
   .section { padding-bottom: 60px; }
 
   .site-header { padding: 4px 0; gap: 8px; }
-  .wordmark span { display: none; }
-  .site-header nav { gap: 0; margin-right: -10px; }
+  .initials { width: 34px; height: 34px; border-radius: 10px; font-size: 23px; }
+  .site-header nav { gap: 0; }
   .site-header nav a { padding: 0 10px; }
+  .site-header nav .nav-resume { min-height: 36px; margin-left: 6px; padding: 0 15px; }
+  /* no room for it here; the footer has it */
+  .site-header nav .nav-github { display: none; }
 
   .work-grid, .lab-grid, .cs-surfaces { grid-template-columns: 1fr; gap: 18px; }
   .lab-card:last-child { flex-direction: column; align-items: stretch; }
@@ -782,10 +796,14 @@ a:focus-visible {
   .contact { flex-direction: column; align-items: flex-start; }
 }
 
-/* the smallest phones: keep all four links on screen */
+/* smaller phones: tighten the bar so every link stays on screen */
+@media (max-width: 389px) {
+  .site-header nav a { padding: 0 7px; }
+  .site-header nav .nav-resume { margin-left: 4px; padding: 0 12px; }
+}
 @media (max-width: 359px) {
-  .site-header nav { margin-right: -6px; }
-  .site-header nav a { padding: 0 6px; font-size: 15px; }
+  .site-header nav a { padding: 0 3px; font-size: 15px; }
+  .site-header nav .nav-resume { margin-left: 4px; padding: 0 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
