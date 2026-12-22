@@ -2,7 +2,7 @@ import { contact, lastUpdated, projects, schoolProjects } from "@/lib/data";
 import type { Project } from "@/lib/data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BotMessage } from "@/components/bot-message";
+import { BotWindow } from "@/components/bot-window";
 import { LoopVideo } from "@/components/loop-video";
 import { SchoolArt } from "@/components/school-art";
 import { Arrow, Contact, Phone, SiteHeader, StatusPill } from "@/components/site";
@@ -77,16 +77,16 @@ export default function PortfolioPage() {
             </div>
 
             <div className="hero-art">
+              <Link className="hero-bot" href="/riftrecap/">
+                <span className="sr-only">Messages from my Discord bot: </span>
+                <BotWindow />
+              </Link>
               <Link className="hero-phone" href="/yearning/">
                 <Phone
                   src="/media/yearning-chat.jpg"
                   alt="Yearning, my iPhone app, showing a simulated conversation with an ex"
                   priority
                 />
-              </Link>
-              <Link className="hero-bot" href="/riftrecap/">
-                <span className="sr-only">A message from my Discord bot: </span>
-                <BotMessage />
               </Link>
             </div>
           </section>

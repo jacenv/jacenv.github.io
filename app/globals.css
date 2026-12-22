@@ -229,28 +229,32 @@ a:focus-visible {
 }
 .hero-phone:focus-visible { border-radius: 44px; }
 
-/* the phone, with a message from the Discord bot over its lower corner */
-.hero-art { position: relative; margin-right: 5vw; }
+/* the phone in front, with the Discord bot's window tucked behind its left edge */
+.hero-art { position: relative; margin-right: 12px; }
+.hero-phone { position: relative; z-index: 1; }
 .hero-bot {
   position: absolute;
-  left: -196px;
-  bottom: 38px;
-  width: 316px;
-  border-radius: 14px;
-  animation: float 11s ease-in-out -5s infinite reverse;
+  right: calc(100% - 38px);
+  bottom: 74px;
+  width: clamp(300px, 27vw, 342px);
+  border-radius: 16px;
 }
-.hero-bot:focus-visible { border-radius: 14px; }
-.bot-message {
+.hero-bot:focus-visible { border-radius: 16px; }
+.bot-window {
   display: block;
-  padding: 12px 14px 14px;
-  border-radius: 14px;
+  overflow: hidden;
+  border-radius: 16px;
   background: #313338;
   color: #dbdee1;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.35;
-  box-shadow: 0 2px 3px rgba(30, 26, 21, 0.14), 0 30px 54px -20px rgba(30, 26, 21, 0.6);
+  box-shadow: 0 2px 3px rgba(30, 26, 21, 0.14), 0 34px 60px -24px rgba(30, 26, 21, 0.55);
 }
-.bot-head { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; font-weight: 600; color: #f2f3f5; }
+.bot-channel { display: block; padding: 11px 16px; border-bottom: 1px solid rgba(0, 0, 0, 0.28); font-size: 14px; font-weight: 600; color: #f2f3f5; }
+.bot-channel i { margin-right: 3px; font-style: normal; font-weight: 400; color: #949ba4; }
+/* the right side sits behind the phone, so keep the posts clear of it */
+.bot-posts { display: grid; gap: 8px; padding: 13px 47px 18px 14px; }
+.bot-head { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 14px; color: #f2f3f5; }
 .bot-head svg { width: 28px; height: 28px; margin-right: 2px; }
 .bot-tag { padding: 1px 5px; border-radius: 4px; background: #5865f2; color: #fff; font-size: 10px; line-height: 1.4; }
 .bot-time { font-size: 11.5px; font-weight: 400; color: #a3a8b0; }
@@ -258,16 +262,18 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 12px;
-  padding: 11px 12px 12px;
+  gap: 8px;
+  padding: 10px 10px 11px 11px;
   border-radius: 6px;
   border-left: 4px solid #f85149;
   background: #2b2d31;
 }
-.bot-title { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; font-size: 16px; font-weight: 700; color: #f2f3f5; }
-.bot-title svg { width: 18px; height: 18px; }
+.bot-record { border-left-color: #a371f7; }
+.bot-title { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; font-size: 13.5px; font-weight: 700; white-space: nowrap; color: #f2f3f5; }
+.bot-title svg { flex: none; width: 16px; height: 16px; }
 .bot-embed b { font-weight: 600; color: #f2f3f5; }
-.bot-embed img { display: block; width: 46px; height: 46px; border-radius: 6px; }
+.bot-embed > span { text-wrap: balance; }
+.bot-embed img { display: block; width: 36px; height: 36px; border-radius: 6px; }
 
 @keyframes float {
   0%, 100% { transform: translateY(-6px) rotate(-1.2deg); }
@@ -691,8 +697,6 @@ a:focus-visible {
 
 /* ---------- responsive ---------- */
 @media (max-width: 1040px) {
-  .hero-art { margin-right: 0; }
-  .hero-bot { left: -124px; bottom: 28px; width: 304px; }
   .work-card-wide { display: flex; }
   .work-card-wide .thumb {
     aspect-ratio: 16 / 9;
@@ -711,6 +715,32 @@ a:focus-visible {
   .about-lead { max-width: none; }
 }
 
+/* no room beside the text: the pictures move below it, side by side */
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 0; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+  .hero-actions { margin-top: 26px; }
+  .hero-art { display: flex; align-items: center; justify-content: center; gap: 28px; margin: 0; }
+  .hero-bot { position: static; width: 320px; }
+  .bot-posts { padding-right: 14px; }
+  /* the phone peeks up from behind the line under the hero */
+  .hero-phone {
+    --w: min(64vw, 250px);
+    height: 300px;
+    overflow: hidden;
+    border-radius: 44px 44px 0 0;
+    animation: none;
+  }
+  .hero-phone .phone { box-shadow: none; }
+}
+
+/* phones: the bot's window on its own row, then the phone */
+@media (max-width: 640px) {
+  .hero-art { flex-direction: column; gap: 22px; }
+  .hero-bot { width: 100%; }
+  .hero-phone { height: 226px; }
+  .bot-record { display: none; }
+}
+
 @media (max-width: 760px) {
   .page-shell { padding: 0 22px; }
   html { scroll-padding-top: 84px; }
@@ -720,20 +750,6 @@ a:focus-visible {
   .wordmark span { display: none; }
   .site-header nav { gap: 0; margin-right: -10px; }
   .site-header nav a { padding: 0 10px; }
-
-  .hero { grid-template-columns: 1fr; gap: 36px; padding: 36px 0 0; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
-  .hero-actions { margin-top: 26px; }
-  /* the phone peeks up from behind the line under the hero */
-  .hero-phone {
-    --w: min(64vw, 250px);
-    height: 356px;
-    overflow: hidden;
-    border-radius: 44px 44px 0 0;
-    animation: none;
-  }
-  .hero-phone .phone { box-shadow: none; }
-  .hero-art { display: grid; justify-items: center; }
-  .hero-bot { inset: auto 0 16px; margin-inline: auto; width: min(100%, 312px); animation: none; }
 
   .work-grid, .lab-grid, .cs-surfaces { grid-template-columns: 1fr; gap: 18px; }
   .lab-card:last-child { flex-direction: column; align-items: stretch; }
