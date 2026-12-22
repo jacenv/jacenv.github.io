@@ -1,0 +1,15 @@
+{
+  "name": "yearning-demo-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "still": "node record.mjs still",
+    "wide": "node record.mjs wide",
+    "tall": "node record.mjs tall"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

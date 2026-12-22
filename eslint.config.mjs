@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The demo video tooling isn't part of the site.
+    "demo/**",
   ]),
 ]);
 
