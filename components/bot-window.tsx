@@ -6,16 +6,18 @@ const posts = [
     kind: "penta",
     title: "PENTAKILL",
     who: "bibi",
-    detail: "on Ahri · 11 kills that game",
+    playing: " on Ahri",
+    detail: "11 kills that game",
     portrait: "/media/rift-recap-ahri.jpg",
   },
   {
     kind: "record",
     title: "NEW SERVER RECORD",
     who: "notkael",
-    detail: "· Most kills in a game: 17",
+    detail: "Most kills in a game: 17",
     portrait: "/media/rift-recap-aphelios.jpg",
   },
+  { kind: "rank", title: "RANK UP", who: "fumu", detail: "Gold III → Gold II" },
 ];
 
 function TitleIcon({ kind }: { kind: string }) {
@@ -23,6 +25,13 @@ function TitleIcon({ kind }: { kind: string }) {
     return (
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path fill="#ffcf4a" d="M5 2h10v2h3v2.500a4 4 0 0 1-3.600 4A5 5 0 0 1 11 13.400V16h3v2H6v-2h3v-2.600a5 5 0 0 1-3.400-2.900A4 4 0 0 1 2 6.500V4h3zm0 4H4v.5c0 .8.400 1.500 1 1.800zm10 0v2.300c.6-.3 1-1 1-1.800V6z" />
+      </svg>
+    );
+  }
+  if (kind === "rank") {
+    return (
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <path fill="#57c878" d="M10 2l7.5 8H13v8H7v-8H2.5z" />
       </svg>
     );
   }
@@ -57,11 +66,12 @@ export function BotWindow() {
         </span>
         {posts.map((post) => (
           <span className={`bot-embed bot-${post.kind}`} key={post.kind}>
-            <span>
-              <span className="bot-title"><TitleIcon kind={post.kind} />{post.title}</span>
-              <b>{post.who}</b> {post.detail}
+            <span className="bot-title"><TitleIcon kind={post.kind} />{post.title}</span>
+            <span className="bot-text">
+              <b>{post.who}</b>{post.playing}<span className="bot-dot"> · </span>
+              <span className="bot-detail">{post.detail}</span>
             </span>
-            <Image src={post.portrait} alt="" width={80} height={80} />
+            {post.portrait && <Image src={post.portrait} alt="" width={80} height={80} />}
           </span>
         ))}
       </span>

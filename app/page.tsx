@@ -78,12 +78,14 @@ export default function PortfolioPage() {
 
             <div className="hero-art">
               <Link className="hero-bot" href="/riftrecap/">
+                <span className="hero-label"><b>Rift Recap</b> Discord bot</span>
                 <span className="sr-only">Messages from my Discord bot: </span>
                 <BotWindow />
               </Link>
               <Link className="hero-phone" href="/yearning/">
+                <span className="hero-label"><b>Yearning</b> iPhone app</span>
                 <Phone
-                  src="/media/yearning-chat.jpg"
+                  src="/media/yearning-hero.jpg"
                   alt="Yearning, my iPhone app, showing a simulated conversation with an ex"
                   priority
                 />
