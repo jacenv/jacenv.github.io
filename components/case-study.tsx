@@ -18,7 +18,6 @@ export function CaseStudy({
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="grid-bg" aria-hidden="true" />
 
       <div className="page-shell">
         <SiteHeader />
