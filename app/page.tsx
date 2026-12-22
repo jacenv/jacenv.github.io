@@ -3,6 +3,7 @@ import type { Project } from "@/lib/data";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LoopVideo } from "@/components/loop-video";
+import { SchoolArt } from "@/components/school-art";
 import { Arrow, Contact, Phone, SiteHeader, StatusPill } from "@/components/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -11,37 +12,6 @@ function Thumb({ id }: { id: Project["id"] }) {
   return (
     <div className={`thumb thumb-${id}`} aria-hidden="true">
       <LoopVideo src={`/media/${id}-teaser.mp4`} poster={`/media/${id}-teaser.jpg`} />
-    </div>
-  );
-}
-
-function LabThumb({ kind }: { kind: "terminal" | "wave" | "gauge" }) {
-  if (kind === "terminal") {
-    return (
-      <div className="lab-thumb lab-terminal" aria-hidden="true">
-        <div className="dots"><i /><i /><i /></div>
-        <p><span>$</span> kubectl get pods</p>
-        <p className="dim">web-7f9c Running</p>
-        <p className="dim">nfs-0 Running</p>
-      </div>
-    );
-  }
-  if (kind === "wave") {
-    return (
-      <div className="lab-thumb lab-wave" aria-hidden="true">
-        {[34, 62, 28, 88, 52, 70, 40, 96, 44, 66, 24, 58].map((h, i) => (
-          <span key={i} style={{ height: `${h}%` }} />
-        ))}
-      </div>
-    );
-  }
-  return (
-    <div className="lab-thumb lab-gauge" aria-hidden="true">
-      <svg viewBox="0 0 120 70">
-        <path className="track" d="M12 62a48 48 0 0 1 96 0" />
-        <path className="fill" d="M12 62a48 48 0 0 1 96 0" />
-      </svg>
-      <span className="reading">100°C</span>
     </div>
   );
 }
@@ -96,8 +66,8 @@ export default function PortfolioPage() {
                 Hey, I&rsquo;m <em>Jacen.</em>
               </h1>
               <p className="hero-intro">
-                I&rsquo;m a software engineer in San Diego. I made an app for texting the ex
-                who&rsquo;s never going to text back. Now I&rsquo;m looking for my next team.
+                I&rsquo;m a software engineer in San Diego. I made an app for texting the one
+                who got away. Now I&rsquo;m looking for my next team.
               </p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#work">See my work</a>
@@ -128,10 +98,12 @@ export default function PortfolioPage() {
             <div className="lab-grid">
               {schoolProjects.map((item) => (
                 <article className="lab-card" key={item.name}>
-                  <LabThumb kind={item.kind} />
-                  <h3>{item.name}</h3>
-                  <p>{item.description}</p>
-                  <p className="lab-stack">{item.stack}</p>
+                  <SchoolArt kind={item.kind} />
+                  <div className="lab-body">
+                    <h3>{item.name}</h3>
+                    <p>{item.description}</p>
+                    <p className="lab-stack">{item.stack}</p>
+                  </div>
                 </article>
               ))}
             </div>

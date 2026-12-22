@@ -28,12 +28,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Jacen Salvador — Software Engineer",
   description:
-    "I’m Jacen, a software engineer in San Diego. I made an app for texting the ex who’s never going to text back, and I’m looking for my next team.",
+    "I’m Jacen, a software engineer in San Diego. I made an app for texting the one who got away, and I’m looking for my next team.",
   authors: [{ name: "Jacen Salvador" }],
   openGraph: {
     title: "Jacen Salvador — Software Engineer",
     description:
-      "I’m a software engineer in San Diego. I made an app for texting the ex who’s never going to text back.",
+      "I’m a software engineer in San Diego. I made an app for texting the one who got away.",
     type: "website",
   },
 };

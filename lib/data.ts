@@ -147,21 +147,21 @@ export const schoolProjects = [
     description:
       "Got OpenBSD, Ubuntu, Solaris and AIX running side by side and talking to each other, then ran containers on Azure.",
     stack: "Proxmox, Docker, Kubernetes",
-    kind: "terminal" as const,
+    kind: "systems" as const,
   },
   {
     name: "Speech Emotion Recognition",
     description:
       "Guesses which of four emotions is in someone’s voice. It was right 76% of the time on a small test set of 21 clips.",
     stack: "Python, scikit-learn, Librosa",
-    kind: "wave" as const,
+    kind: "speech" as const,
   },
   {
     name: "Water Boiling Monitor",
     description:
       "A Wi-Fi sensor that tells you when your water boils. It checks every ten seconds but only alerts you once.",
     stack: "Arduino, C++, HTTP",
-    kind: "gauge" as const,
+    kind: "water" as const,
   },
 ];
 
