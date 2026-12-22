@@ -26,12 +26,12 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Jacen Salvador — Software Engineer",
   description:
-    "Software engineer and SDSU Computer Science graduate in San Diego. Mobile products, full-stack client work, and systems explorations.",
+    "I’m Jacen, a software engineer in San Diego. I made an app for texting the ex who’s never going to text back, and I’m looking for my next team.",
   authors: [{ name: "Jacen Salvador" }],
   openGraph: {
     title: "Jacen Salvador — Software Engineer",
     description:
-      "I build for curiosity. Mobile products, client websites, and engineering explorations.",
+      "I’m a software engineer in San Diego. I made an app for texting the ex who’s never going to text back.",
     type: "website",
   },
 };

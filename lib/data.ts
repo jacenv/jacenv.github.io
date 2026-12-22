@@ -8,115 +8,159 @@ export const contact = {
 export type Status = { label: string; tone: "live" | "shipped" | "lab" };
 
 export type Project = {
-  id: string;
+  id: "yearning" | "studio-avenue" | "rift-recap";
   org: string;
   title: string;
   status: Status;
-  deck: string;
-  stack: string[];
-  url?: string;
-  linkLabel?: string;
-  notes: { title: string; detail: string }[];
-  proof?: { mark: string; text: string };
+  /** One plain sentence: what it is, for someone who doesn't write code. */
+  summary: string;
+  /** The one thing worth remembering about it. */
+  result: string;
+  /** The page on this site. */
+  href: string;
+  /** Where the real thing lives. */
+  external: { url: string; label: string };
+  wide?: boolean;
 };
 
-export const featuredProjects: Project[] = [
+export const projects: Project[] = [
   {
     id: "yearning",
-    org: "Personal product",
+    org: "Personal project",
     title: "Yearning",
-    status: { label: "Live on the App Store", tone: "live" },
-    deck: "Closure with someone who was never going to text back.",
-    stack: ["Expo", "React Native", "Convex", "DeepSeek", "RevenueCat", "Cloudflare"],
-    url: "https://apps.apple.com/us/app/yearning/id6778991849",
-    linkLabel: "View on the App Store",
-    notes: [
-      {
-        title: "A persona, not a chatbot",
-        detail:
-          "Onboarding captures how an ex actually texted and how the relationship ended. A pure prompt module turns that into a persona, then layers the room you are in \u2014 the thread that got cut off, the one question, the apology, the goodbye \u2014 each with different rules for who leads.",
-      },
-      {
-        title: "Coaching that can't leak into character",
-        detail:
-          "One DeepSeek call returns a Zod-validated object: the ex\u2019s in-character reply and a separate out-of-character note from the guide. Two fields, one round trip, no chance of the coach bleeding into the persona.",
-      },
-      {
-        title: "Their side only, on the device",
-        detail:
-          "ML Kit reads a conversation screenshot on the phone and keeps only left-aligned bubbles, dropping timestamps, read receipts, and app chrome. Their texting voice becomes context without the image ever leaving the device.",
-      },
-      {
-        title: "Bounded before it ships",
-        detail:
-          "Server-verified RevenueCat entitlements gate the model, and a token-bucket burst limit, free and premium daily budgets, and sharded global caps keep one account \u2014 or a hundred \u2014 from running up the bill.",
-      },
-    ],
-    proof: {
-      mark: "66",
-      text: "registered accounts. Real users, real conversations, and a reason to get the details right.",
+    status: { label: "On the App Store", tone: "live" },
+    summary:
+      "An iPhone app where you text an AI version of your ex, say what you never got to say, and move on.",
+    result: "66 sign-ups so far.",
+    href: "/yearning/",
+    external: {
+      url: "https://apps.apple.com/us/app/yearning/id6778991849",
+      label: "App Store",
     },
   },
   {
     id: "studio-avenue",
     org: "Client work",
     title: "Studio Avenue",
-    status: { label: "Shipped", tone: "shipped" },
-    deck: "A media and VFX studio\u2019s portfolio, and a CMS shaped around the files it actually ships.",
-    stack: ["Next.js", "Sanity", "Cloudflare Workers", "R2", "Alchemy", "GSAP"],
-    url: "https://studioavenue.co",
-    linkLabel: "Visit the live site",
-    notes: [
-      {
-        title: "A studio that uploads its own reels",
-        detail:
-          "Sanity\u2019s asset pipeline isn\u2019t built for multi-gigabyte video, so editors get a custom Studio input that presigns a direct-to-R2 upload \u2014 5 GB ceiling, ten-minute URLs, MIME and origin allow-lists. A publish action sweeps orphaned objects so storage never drifts from the CMS.",
-      },
-      {
-        title: "The homepage reel swaps in place",
-        detail:
-          "The hero reel lives at one fixed key, so a new upload overwrites the old file instead of accumulating. Its public URL carries a per-upload cache-buster, so browsers and the CDN pick up the change the moment it lands.",
-      },
-      {
-        title: "Edits they can see before publishing",
-        detail:
-          "Sanity\u2019s Live Content API with draft perspectives and stega, so the team previews unpublished changes on the real page. Queries are GROQ with generated types, and images carry blur placeholders, hotspot, and crop.",
-      },
-      {
-        title: "Infrastructure as code, not a dashboard",
-        detail:
-          "Next.js runs on Cloudflare Workers through OpenNext, with the worker, bucket, and bindings declared in an Alchemy script \u2014 so the production environment is reviewable and reproducible.",
-      },
-    ],
-    proof: {
-      mark: "studioavenue.co",
-      text: "Live and maintained by the studio, whose credits include Marc Jacobs, the Golden State Warriors, and BLACKPINK.",
+    status: { label: "Live", tone: "shipped" },
+    summary:
+      "A portfolio site for a VFX and post-production studio that the team can update without touching code.",
+    result:
+      "The studio runs it themselves. Their credits include Marc Jacobs, the Golden State Warriors and BLACKPINK.",
+    href: "/studio-avenue/",
+    external: { url: "https://studioavenue.co", label: "studioavenue.co" },
+  },
+  {
+    id: "rift-recap",
+    org: "Personal project",
+    title: "Rift Recap",
+    status: { label: "In progress", tone: "lab" },
+    summary:
+      "A Discord bot that watches your friends’ ranked League games and calls them like an esports caster.",
+    result: "It only says nice things. Nobody gets called out for a bad game.",
+    href: "/riftrecap/",
+    external: {
+      url: "https://github.com/Young-Fearless-Gifted/Rift-Recap",
+      label: "Source on GitHub",
     },
+    wide: true,
   },
 ];
 
-export const explorations = [
+export function getProject(id: Project["id"]): Project {
+  return projects.find((project) => project.id === id)!;
+}
+
+export type CaseStudyContent = {
+  story: string[];
+  notes: { title: string; detail: string }[];
+  stack: string[];
+};
+
+export const caseStudies: Record<"yearning" | "studio-avenue", CaseStudyContent> = {
+  yearning: {
+    story: [
+      "You tell the app how they texted, what happened, and how it ended. If you still have screenshots of your old chats, you can add those too.",
+      "Then you have four conversations. You finish the one that got cut off, ask the question you’ve been stuck on, hear an apology, and say goodbye.",
+      "Then you’re done. The point is to get over someone, so the app is built to have an ending. It’s also upfront that every conversation is simulated, and nothing you write is ever sent to the real person.",
+    ],
+    notes: [
+      {
+        title: "Making it sound like them",
+        detail:
+          "What you say during setup becomes a persona: short replies, no capital letters, always late to answer. Each conversation then adds its own rules about who leads. In the apology, they speak first. In the goodbye, you get the last word.",
+      },
+      {
+        title: "Keeping the guide out of their texts",
+        detail:
+          "A guide sits beside the chat and nudges you when you’re dodging something. The reply and the guide’s note come back from one DeepSeek call as two separate fields, checked with Zod, so the advice never shows up in your ex’s messages.",
+      },
+      {
+        title: "Reading screenshots without uploading them",
+        detail:
+          "ML Kit reads the text on your phone. The app keeps the bubbles on the left, since those are theirs, and drops timestamps and read receipts. The image never leaves the device. Only the text from their side is sent on, to work out how they wrote.",
+      },
+      {
+        title: "Keeping the AI bill under control",
+        detail:
+          "Every reply costs money, so there’s a limit on how fast you can send, a daily limit for free and paid accounts, and a cap across the whole app. Subscriptions are checked on the server through RevenueCat.",
+      },
+    ],
+    stack: ["Expo", "React Native", "TypeScript", "Convex", "DeepSeek", "Zod", "RevenueCat", "Cloudflare"],
+  },
+  "studio-avenue": {
+    story: [
+      "Studio Avenue does VFX and post-production, so nearly everything on the site is video. The homepage opens on their reel, each project gets its own page, and visitors can drag a slider to compare a shot before and after.",
+      "The team adds projects, swaps the reel and checks their changes in Sanity. Nobody has to edit code to put new work up.",
+    ],
+    notes: [
+      {
+        title: "Video files too big for the CMS",
+        detail:
+          "Sanity isn’t built for multi-gigabyte video, so the editor has its own upload field that sends files straight to Cloudflare R2, up to 5 GB each. Publishing also clears out files that nothing uses anymore.",
+      },
+      {
+        title: "Swapping the homepage reel",
+        detail:
+          "A new reel replaces the old file, so old versions never pile up. The link changes with each upload, so browsers load the new one right away.",
+      },
+      {
+        title: "Seeing edits before they’re public",
+        detail:
+          "Editors can preview unpublished changes on the real page before anyone else sees them, using Sanity’s live content API.",
+      },
+      {
+        title: "Hosting that can be rebuilt from the repo",
+        detail:
+          "The site runs on Cloudflare Workers through OpenNext. The worker, the storage and how they connect are all declared in code with Alchemy.",
+      },
+    ],
+    stack: ["Next.js", "TypeScript", "Sanity", "Cloudflare Workers", "R2", "Alchemy", "GSAP"],
+  },
+};
+
+export const schoolProjects = [
   {
     name: "Systems & Cloud Lab",
     description:
-      "OpenBSD, Ubuntu, Solaris, and AIX on Proxmox with networking and DNS. Docker and Kubernetes services on Azure with NFS and self-managed GitLab.",
-    stack: "Proxmox · Kubernetes · Azure",
+      "Got OpenBSD, Ubuntu, Solaris and AIX running side by side and talking to each other, then ran containers on Azure.",
+    stack: "Proxmox, Docker, Kubernetes",
     kind: "terminal" as const,
   },
   {
     name: "Speech Emotion Recognition",
     description:
-      "A four-class SVM classifier over 84 speech clips using MFCC and energy features. 76.2% accuracy on a stratified 21-clip test set.",
-    stack: "Python · scikit-learn · Librosa",
+      "Guesses which of four emotions is in someone’s voice. It was right 76% of the time on a small test set of 21 clips.",
+    stack: "Python, scikit-learn, Librosa",
     kind: "wave" as const,
   },
   {
-    name: "IoT Water Boiling Monitor",
+    name: "Water Boiling Monitor",
     description:
-      "A OneWire temperature sensor sampled every 10 seconds over Wi-Fi, with a 100°C boil alert, duplicate suppression, and re-arming below 95°C.",
-    stack: "Arduino · C++ · HTTP",
+      "A Wi-Fi sensor that tells you when your water boils. It checks every ten seconds but only alerts you once.",
+    stack: "Arduino, C++, HTTP",
     kind: "gauge" as const,
   },
 ];
 
-export const lastUpdated = "11/26";
+export const lastUpdated = "12/26";
