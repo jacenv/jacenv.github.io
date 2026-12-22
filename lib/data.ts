@@ -110,7 +110,7 @@ export const caseStudies: Record<"yearning" | "studio-avenue", CaseStudyContent>
   },
   "studio-avenue": {
     story: [
-      "Studio Avenue does VFX and post-production, so nearly everything on the site is video. The homepage opens on their reel, each project gets its own page, and visitors can drag a slider to compare a shot before and after.",
+      "Studio Avenue does VFX and post-production, so nearly everything on the site is video. The homepage opens on their reel, then each scroll hands the whole screen to one project. Every project also gets its own page.",
       "The team adds projects, swaps the reel and checks their changes in Sanity. Nobody has to edit code to put new work up.",
     ],
     notes: [

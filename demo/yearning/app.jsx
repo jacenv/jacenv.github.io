@@ -17,7 +17,7 @@ import { HISTORY, PROFILE } from "./script.js";
 
 const layout = new URLSearchParams(location.search).get("layout") ?? "wide";
 document.documentElement.dataset.layout = layout;
-document.documentElement.style.setProperty("--phone-scale", layout === "tall" ? "0.945" : "0.925");
+document.documentElement.style.setProperty("--phone-scale", { wide: "0.925", tall: "0.945", card: "0.92" }[layout]);
 
 const none = () => {};
 const reason = STORY_QUESTIONS.find((q) => q.id === "reason");
@@ -68,6 +68,7 @@ const demo = {
   tap(x, y) { set({ tap: { x, y, t: 0 } }); tween(420, (t) => set({ tap: { x, y, t } }), () => set({ tap: null })); },
   drag(x, y) { set({ tap: x == null ? null : { x, y, t: 0.3 } }); },
   seed(scenario, entries = HISTORY[scenario]) { saveChatHistory(scenario, entries); },
+  forgetTraits() { useYearningStore.setState({ traits: [] }); },
   profile() { saveExProfile(PROFILE); useYearningStore.setState({ name: PROFILE.name, userName: PROFILE.userName }); },
 };
 window.demo = demo;

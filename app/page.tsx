@@ -4,14 +4,6 @@ import Link from "next/link";
 import { Arrow, Contact, Phone, SiteHeader, StatusPill } from "@/components/site";
 
 function Thumb({ id }: { id: Project["id"] }) {
-  if (id === "yearning") {
-    return (
-      <div className="thumb thumb-yearning" aria-hidden="true">
-        <Phone src="/media/yearning-steps.jpg" alt="" />
-        <Phone src="/media/yearning-apology.jpg" alt="" height={1064} />
-      </div>
-    );
-  }
   if (id === "studio-avenue") {
     return (
       <div className="thumb thumb-studio" aria-hidden="true">
@@ -23,10 +15,10 @@ function Thumb({ id }: { id: Project["id"] }) {
     );
   }
   return (
-    <div className="thumb thumb-rift" aria-hidden="true">
+    <div className={`thumb thumb-${id}`} aria-hidden="true">
       <video
-        src="/media/rift-recap-teaser.mp4"
-        poster="/media/rift-recap-teaser.jpg"
+        src={`/media/${id}-teaser.mp4`}
+        poster={`/media/${id}-teaser.jpg`}
         autoPlay
         muted
         loop

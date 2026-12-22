@@ -1,7 +1,8 @@
 // The shot list. Steps the page one frame at a time and pipes each frame to ffmpeg.
 //   node record.mjs wide    16:9, for the project page
 //   node record.mjs tall    9:16, for phones
-//   node record.mjs still [wide|tall]   one PNG per scene in dist/stills, no video
+//   node record.mjs card    16:10, the short loop on the home page
+//   node record.mjs still [wide|tall|card]   one PNG per scene in dist/stills, no video
 //
 // Because the clock is ours, any worker can fast-forward to its own slice of the
 // video. A run counts the frames, records the slices side by side, and joins them.
@@ -11,6 +12,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
+import { LATE_IN_MAIN } from "./script.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const stills = process.argv[2] === "still";
@@ -38,8 +40,8 @@ if (!stills && !to) {
   console.log(joined, `${(total / FPS).toFixed(1)}s`);
   process.exit(0);
 }
-const SIZE = { wide: { width: 1600, height: 900 }, tall: { width: 540, height: 960 } }[layout];
-const SCALE = { wide: 1.2, tall: 2 }[layout];
+const SIZE = { wide: { width: 1600, height: 900 }, tall: { width: 540, height: 960 }, card: { width: 1000, height: 625 } }[layout];
+const SCALE = { wide: 1.2, tall: 2, card: 1.28 }[layout];
 
 function findChromium() {
   const cache = path.join(os.homedir(), "Library/Caches/ms-playwright");
@@ -136,115 +138,173 @@ async function message(text) {
   await tap(button("Send"));
 }
 
-/* 1. what it is */
-await caption("<em>Yearning</em>", "An iPhone app for the conversation you never got to finish.");
-await hold(2700);
-await mark("landing");
-await tap(button("continue"));
+/* The full demo. */
+async function walkthrough() {
+  /* 1. what it is */
+  await caption("<em>Yearning</em>", "An iPhone app for the conversation you never got to finish.");
+  await hold(2700);
+  await mark("landing");
+  await tap(button("continue"));
 
-/* 2. who they were */
-await caption("Tell it who <em>they</em> were.");
-await hold(750);
-await type("maya", 110);
-await mark("name");
-await hold(550);
-await tap(button("continue"));
+  /* 2. who they were */
+  await caption("Tell it who <em>they</em> were.");
+  await hold(750);
+  await type("maya", 110);
+  await mark("name");
+  await hold(550);
+  await tap(button("continue"));
 
-/* 3. how they texted */
-await caption("Then how they <em>texted.</em>", "Swipe right if it sounds like them.");
-await hold(1000);
-await swipe(1);
-await mark("traits");
-await swipe(1);
-await swipe(-1);
-await swipe(1);
-await hold(250);
+  /* 3. how they texted */
+  await caption("Then how they <em>texted.</em>", "Swipe right if it sounds like them.");
+  await hold(1000);
+  await swipe(1);
+  await mark("traits");
+  await swipe(1);
+  await swipe(-1);
+  await swipe(1);
+  await hold(250);
 
-/* 4. what happened */
-await demo("show", "story");
-await caption("What happened, and how it <em>ended.</em>");
-await hold(1300);
-await tap(front.getByText("communication broke down"));
-await hold(500);
-await mark("story");
-await tap(button("continue"));
+  /* 4. what happened */
+  await demo("show", "story");
+  await caption("What happened, and how it <em>ended.</em>");
+  await hold(1300);
+  await tap(front.getByText("communication broke down"));
+  await hold(500);
+  await mark("story");
+  await tap(button("continue"));
 
-/* 5. old screenshots */
-await caption("Add your old <em>screenshots.</em>", "They’re read on your phone. The images never leave it.");
-await hold(1300);
-await tap(front.getByText("add screenshots", { exact: true }));
-await hold(1700);
-await mark("upload");
-await demo("profile");
-await tap(button("create maya"));
+  /* 5. old screenshots */
+  await caption("Add your old <em>screenshots.</em>", "They’re read on your phone. The images never leave it.");
+  await hold(1300);
+  await tap(front.getByText("add screenshots", { exact: true }));
+  await hold(1700);
+  await mark("upload");
+  await demo("profile");
+  await tap(button("create maya"));
 
-/* 6. building the persona */
-await caption("It learns how they’d <em>reply.</em>");
-await hold(2600);
-await mark("loading");
-await hold(3000);
+  /* 6. building the persona */
+  await caption("It learns how they’d <em>reply.</em>");
+  await hold(2600);
+  await mark("loading");
+  await hold(3000);
 
-/* 7. the plan */
-await caption("Four conversations, <em>in order.</em>", "There’s a start and an end.");
-await hold(2700);
-await mark("journey");
-await demo("seed", "main");
-await tap(front.getByRole("button", { name: "finish the conversation" }));
+  /* 7. the plan */
+  await caption("Four conversations, <em>in order.</em>", "There’s a start and an end.");
+  await hold(2700);
+  await mark("journey");
+  await demo("seed", "main");
+  await tap(front.getByRole("button", { name: "finish the conversation" }));
 
-/* 8. finish the conversation */
-await caption("First, the one that got <em>cut off.</em>", "You text them. They text like them.");
-await hold(1100);
-await message("i really miss you.");
-await hold(3000);
-await message("why did you just stop trying?");
-await hold(3700);
-await mark("chat");
-await hold(1300);
+  /* 8. finish the conversation */
+  await caption("First, the one that got <em>cut off.</em>", "You text them. They text like them.");
+  await hold(1100);
+  await message("i really miss you.");
+  await hold(3000);
+  await message("why did you just stop trying?");
+  await hold(3700);
+  await mark("chat");
+  await hold(1300);
 
-/* 9. the apology */
-await demo("seed", "ask");
-await tap(button("Back to chats"));
-await hold(1000);
-await caption("Later, they <em>apologize.</em>", "They go first, so you don’t have to ask.");
-await hold(300);
-await tap(front.getByRole("button", { name: "hear them take responsibility" }));
-await hold(3700);
-await tap(button("why didn't you say this then?"));
-await hold(150);
-await tap(button("Send"));
-await hold(2900);
-await mark("apology");
-await message("that hurt you know.");
-await hold(1600);
-await caption("And a <em>guide</em> steps in.", "It helps you say the thing you’re avoiding.");
-await hold(4000);
-await mark("guide");
-await tap(button("Back to chats"));
-await hold(700);
+  /* 9. the apology */
+  await demo("seed", "ask");
+  await tap(button("Back to chats"));
+  await hold(1000);
+  await caption("Later, they <em>apologize.</em>", "They go first, so you don’t have to ask.");
+  await hold(300);
+  await tap(front.getByRole("button", { name: "hear them take responsibility" }));
+  await hold(3700);
+  await tap(button("why didn't you say this then?"));
+  await hold(150);
+  await tap(button("Send"));
+  await hold(2900);
+  await mark("apology");
+  await message("that hurt you know.");
+  await hold(1600);
+  await caption("And a <em>guide</em> steps in.", "It helps you say the thing you’re avoiding.");
+  await hold(4000);
+  await mark("guide");
+  await tap(button("Back to chats"));
+  await hold(700);
 
-/* 10. the goodbye */
-await caption("Then you say <em>goodbye.</em>", "When you’re ready, in your own words.");
-await hold(300);
-await tap(front.getByRole("button", { name: "say goodbye, for real" }));
-await hold(1200);
-await tap(button("goodbye, maya"));
-await hold(250);
-await tap(button("Send"));
-await hold(2700);
-await mark("goodbye");
-await tap(button("Back to chats"));
+  /* 10. the goodbye */
+  await caption("Then you say <em>goodbye.</em>", "When you’re ready, in your own words.");
+  await hold(300);
+  await tap(front.getByRole("button", { name: "say goodbye, for real" }));
+  await hold(1200);
+  await tap(button("goodbye, maya"));
+  await hold(250);
+  await tap(button("Send"));
+  await hold(2700);
+  await mark("goodbye");
+  await tap(button("Back to chats"));
 
-/* 11. done */
-await caption("Then you’re <em>done.</em>");
-await hold(2900);
-await mark("done");
+  /* 11. done */
+  await caption("Then you’re <em>done.</em>");
+  await hold(2900);
+  await mark("done");
 
-/* 12. close */
-await demo("card", `
-  <svg width="104" height="92" viewBox="0 0 72 64" fill="none"><path d="M36 60C14 44 4 32 4 20 4 10 12 4 20 4c6 0 12 4 16 10 4-6 10-10 16-10 8 0 16 6 16 16 0 12-10 24-32 40Z" fill="#1e1a15"/><path d="M30 18 38 28 28 36 42 46" stroke="#fbd3c1" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h1>Yearning</h1><p>On the App Store.</p><small>Every conversation is simulated.</small>`);
-await hold(2900);
-await mark("close");
+  /* 12. close */
+  await demo("card", `
+    <svg width="104" height="92" viewBox="0 0 72 64" fill="none"><path d="M36 60C14 44 4 32 4 20 4 10 12 4 20 4c6 0 12 4 16 10 4-6 10-10 16-10 8 0 16 6 16 16 0 12-10 24-32 40Z" fill="#1e1a15"/><path d="M30 18 38 28 28 36 42 46" stroke="#fbd3c1" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Yearning</h1><p>On the App Store.</p><small>Every conversation is simulated.</small>`);
+  await hold(2900);
+  await mark("close");
+}
+
+/* For the card, where the message box is below the bottom of the frame. */
+async function sendUnseen(text) {
+  await front.locator("textarea").evaluate((el, value) => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(el, value);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }, text);
+  await hold(34);
+  await button("Send").evaluate((el) => el.click());
+}
+
+/* The home page card: a short loop that ends on the frame it starts from. */
+async function teaser() {
+  const opening = async (how) => {
+    await demo("profile");
+    await demo("forgetTraits");
+    await demo("show", "traits", how);
+    await caption("Set up how they <em>texted.</em>");
+  };
+  await opening();
+  await hold(1100); // encode.sh trims the first 0.4s, while the caption fades in
+  await mark("traits");
+  await swipe(1);
+  await swipe(1);
+  await hold(100);
+
+  await demo("seed", "main", LATE_IN_MAIN);
+  await demo("show", "chat:main", "push");
+  await caption("Say what you never <em>said.</em>");
+  await hold(900);
+  await sendUnseen("why did you just stop trying?");
+  await hold(4700);
+  await mark("chat");
+
+  await demo("seed", "goodbye", [{ who: "ex", text: "i'm here. whenever you're ready." }]);
+  await demo("show", "chat:goodbye", "push");
+  await caption("Get your <em>goodbye.</em>");
+  await hold(1000);
+  await sendUnseen("goodbye, maya");
+  await hold(2900);
+  await mark("goodbye");
+
+  await demo("seed", "ask");
+  await demo("seed", "apology", [{ who: "me", text: "that hurt you know." }, { who: "ex", text: "yeah i know. i'm sorry." }]);
+  await tap(button("Back to chats"));
+  await caption("Then move <em>on.</em>");
+  await hold(2600);
+  await mark("done");
+
+  await opening("push");
+  await hold(800);
+  await mark("loop");
+}
+
+await (layout === "card" ? teaser() : walkthrough());
 
 if (ffmpeg) {
   ffmpeg.stdin.end();

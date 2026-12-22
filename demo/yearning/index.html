@@ -43,6 +43,12 @@ textarea { field-sizing: content; }
 [data-layout="wide"] .copy p { margin-top: 26px; font-size: 30px; max-width: 540px; }
 [data-layout="wide"] .phone-slot { position: absolute; left: 960px; top: 46px; }
 
+/* the home page card: stronger colour, bigger words, phone running off the bottom */
+[data-layout="card"] .stage { background: radial-gradient(120% 120% at 18% 10%, #ffd9a8 0%, transparent 55%), linear-gradient(145deg, #f58a4b 0%, #ec5f4f 45%, #d4487e 100%); }
+[data-layout="card"] .copy { position: absolute; left: 62px; width: 440px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+[data-layout="card"] .copy h1 { font-size: 72px; }
+[data-layout="card"] .phone-slot { position: absolute; left: 556px; top: 40px; }
+
 [data-layout="tall"] .copy { position: absolute; left: 34px; right: 34px; top: 0; height: 158px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 [data-layout="tall"] .copy h1 { font-size: 38px; }
 [data-layout="tall"] .copy p { margin-top: 8px; font-size: 20px; }

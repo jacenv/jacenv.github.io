@@ -6,7 +6,8 @@
     "build": "node build.mjs",
     "still": "node record.mjs still",
     "wide": "node record.mjs wide",
-    "tall": "node record.mjs tall"
+    "tall": "node record.mjs tall",
+    "card": "node record.mjs card"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

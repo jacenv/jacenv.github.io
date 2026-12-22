@@ -36,6 +36,14 @@ export const PROFILE = {
   need: "closure",
 };
 
+/** The main chat, one message before the reply that matters. */
+export const LATE_IN_MAIN = [
+  { who: "me", text: "hey, are you there?" },
+  { who: "ex", text: "yeah i'm here" },
+  { who: "me", text: "i really miss you." },
+  { who: "ex", text: LINES.main[0] },
+];
+
 export const HISTORY = {
   main: [
     { who: "me", text: "hey, are you there?" },

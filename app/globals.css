@@ -339,18 +339,9 @@ a:focus-visible {
   border-bottom: 1px solid var(--hair);
 }
 
-.thumb-yearning {
-  container-type: inline-size;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  background:
-    radial-gradient(120% 120% at 18% 10%, #ffd9a8 0%, transparent 55%),
-    linear-gradient(145deg, #f58a4b 0%, #ec5f4f 45%, #d4487e 100%);
-}
-.thumb-yearning { gap: 6%; padding-top: 26px; }
-.thumb-yearning .phone { --w: 37cqw; }
-.thumb-yearning .phone:last-child { margin-top: 34px; }
+.thumb video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb-yearning { background: #ec5f4f; }
+.thumb-rift-recap { background: #0d1117; }
 
 .thumb-studio {
   background:
@@ -374,8 +365,7 @@ a:focus-visible {
 .thumb-studio .frames span:nth-child(5) { background: linear-gradient(135deg, #51806c, #1f3028); }
 .thumb-studio .scrub { height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.14); position: relative; }
 .thumb-studio .scrub b { position: absolute; inset: 0 62% 0 0; border-radius: 2px; background: #cfd8e8; }
-.thumb-rift { background: #0d1117; }
-.thumb-rift video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 
 /* the third card spans the grid: video beside the body */
 .work-card-wide {

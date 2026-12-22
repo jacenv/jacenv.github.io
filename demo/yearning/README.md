@@ -1,6 +1,7 @@
 # Yearning demo video
 
-Makes `public/media/yearning-demo.mp4` (16:9) and `yearning-demo-tall.mp4` (9:16, for phones).
+Makes `public/media/yearning-demo.mp4` (16:9), `yearning-demo-tall.mp4` (9:16, for phones) and
+`yearning-teaser.mp4` (the short loop on the home page card).
 
 It isn't a simulator recording. `build.mjs` bundles the app's own screen components with
 react-native-web, and `shims/` stands in for everything native, networked or signed in. The
@@ -13,7 +14,8 @@ npm run build        # expects the yearning repo next to this one, or set YEARNI
 npm run still        # one PNG per scene in dist/stills, takes a few seconds
 npm run wide
 npm run tall
-./encode.sh          # writes the web versions to public/media
+npm run card
+./encode.sh          # writes the web versions to public/media (./encode.sh card for just the loop)
 ```
 
 - `record.mjs` is the shot list: captions, taps, timing.
